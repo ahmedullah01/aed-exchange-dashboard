@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AED Exchange Dashboard</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-coins"></i> AED Dashboard
+        </div>
+        <ul class="nav-links">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#graph">Graph</a></li>
+            <li><a href="#prediction">Prediction</a></li>
+            <li><a href="#about">About</a></li>
+            <li>
+                <button id="themeToggle" class="theme-btn" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Header / Hero Section -->
+    <header id="hero" class="hero-section section">
+        <div class="hero-content">
+            <h1 class="hero-title">AED Exchange Dashboard</h1>
+            <p class="hero-subtitle">Live AED rates, predictions, and historical trends directly to your screen.</p>
+            
+            <div class="hero-buttons">
+                <a href="#graph" class="btn btn-primary"><i class="fa-solid fa-chart-line"></i> View Graph</a>
+                <a href="#prediction" class="btn btn-secondary"><i class="fa-solid fa-wand-magic-sparkles"></i> Future Prediction</a>
+                <a href="#about" class="btn btn-outline"><i class="fa-solid fa-user"></i> About</a>
+            </div>
+        </div>
+        
+        <!-- Background decorative elements -->
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </header>
+
+    <!-- Current Rate Section -->
+    <section id="current-rate" class="current-rate-section section fade-in">
+        <div class="container">
+            <h2 class="section-title">Live Exchange Rate</h2>
+            <div class="rate-card glass-panel" id="currentRateWrapper">
+                <div class="rate-header">
+                    <span class="currency-pair">USD / AED</span>
+                    <span class="live-indicator"><span class="dot pulse"></span> Live</span>
+                </div>
+                <div class="rate-body">
+                    <div class="rate-value" id="currentRateValue">...</div>
+                </div>
+                <div class="rate-footer text-muted" id="lastUpdatedCurrent">
+                    Fetching latest rate...
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historical Data Graph Section -->
+    <section id="graph" class="graph-section section fade-in">
+        <div class="container">
+            <h2 class="section-title">Historical Trends</h2>
+            <p class="section-desc">Analyze past performance with our interactive chart.</p>
+            
+            <div class="chart-container glass-panel">
+                <canvas id="aedHistoryChart"></canvas>
+            </div>
+            <div class="text-right mt-2 text-muted small" id="lastUpdatedGraph">
+                Updating graph...
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section id="prediction" class="prediction-section section fade-in">
+        <div class="container">
+            <h2 class="section-title">AI Rate Prediction</h2>
+            <div class="prediction-card glass-panel glow-effect">
+                <div class="prediction-icon">
+                    <i class="fa-solid fa-brain"></i>
+                </div>
+                <div class="prediction-content">
+                    <h3>Forecasted AED Rate</h3>
+                    <div class="prediction-value" id="predictionValue">...</div>
+                    <p class="prediction-date text-muted" id="predictionDate">Loading prediction model...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About / Footer Section -->
+    <footer id="about" class="about-section section fade-in">
+        <div class="container footer-content">
+            <div class="developer-info glass-panel">
+                <h3>About the Developer</h3>
+                <div class="dev-details">
+                    <p><strong>Name:</strong> Ahmed Ullah Khan</p>
+                    <p><strong>Email:</strong> <a href="mailto:ahmedullah2095@gmail.com">ahmedullah2095@gmail.com</a></p>
+                    <p><strong>GitHub:</strong> <a href="https://github.com/ahmedullah01" target="_blank">ahmedullah01</a></p>
+                </div>
+                <div class="social-links">
+                    <a href="https://github.com/ahmedullah01" target="_blank" class="social-icon"><i class="fa-brands fa-github"></i></a>
+                    <a href="mailto:ahmedullah2095@gmail.com" class="social-icon"><i class="fa-solid fa-envelope"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 AED Exchange Dashboard. All rights reserved.</p>
+                <a href="#hero" class="back-to-top"><i class="fa-solid fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
